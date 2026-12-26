@@ -6,7 +6,7 @@ You need two repositories:
 
 | Repository | Visibility | What it holds | Where it goes |
 | --- | --- | --- | --- |
-| `notes-app` | Public | The app (this folder) | A free GitHub organization used only for Notaya |
+| `notaya` | Public | The app (this folder) | A free GitHub organization used only for Notaya |
 | `notes-data` | **Private** | Your notes and files | Your personal account |
 
 ## Why a separate organization
@@ -21,26 +21,26 @@ You can publish under your personal account instead if you have no other Pages s
 2. Choose a name, for example `yourname-notes`. Choose that it belongs to your personal account, and finish. Skip inviting members.
 3. Open <https://github.com/new>.
    - **Owner:** the new organization
-   - **Repository name:** `notes-app`
+   - **Repository name:** `notaya`
    - **Visibility:** Public
    - Leave the other options as they are, then choose **Create repository**.
 4. On the next page choose **uploading an existing file**.
-5. Open this `notes-app` folder on your computer, select everything **inside** it, and drag it onto the page. `index.html` must end up at the top level, not inside another folder.
+5. Open this folder on your computer, select everything **inside** it, and drag it onto the page. `index.html` must end up at the top level, not inside another folder.
 6. Wait for the upload to finish, then choose **Commit changes**.
 7. Check that the `css`, `fonts`, `icons` and `js` folders are listed. The hidden file `.nojekyll` may be missing. If so, choose **Add file**, then **Create new file**, name it `.nojekyll`, and commit it empty.
 
 If you use Git, this does the same as steps 4 to 7. Run it inside this folder, with your organization's name:
 
 ```bash
-git init -b main && git add . && git commit -m "Notes" && git remote add origin https://github.com/yourname-notes/notes-app.git && git push -u origin main
+git init -b main && git add . && git commit -m "Notaya" && git remote add origin https://github.com/yourname-notes/notaya.git && git push -u origin main
 ```
 
 ## 2. Turn on GitHub Pages
 
-1. In the `notes-app` repository, open **Settings**, then **Pages**.
+1. In the `notaya` repository, open **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Set **Branch** to `main` and the folder to `/ (root)`, then choose **Save**.
-4. After a few minutes the app is at `https://yourname-notes.github.io/notes-app/`.
+4. After a few minutes the app is at `https://yourname-notes.github.io/notaya/`.
 
 ## 3. Create the private repository for your notes
 
@@ -85,7 +85,7 @@ After 90 days the app shows an error and stops syncing. Your changes stay on the
 
 ## Good to know
 
-- **Anyone who can change `notes-app` could change it to read your token.** Keep the organization to yourself and turn on two-factor authentication. Don't connect to a copy of Notaya run by someone you don't trust.
+- **Anyone who can change `notaya` could change it to read your token.** Keep the organization to yourself and turn on two-factor authentication. Don't connect to a copy of Notaya run by someone you don't trust.
 - **Notes are not encrypted by the app.** They are readable to anyone who can unlock your device's browser, and to GitHub.
 - **Deleted is not gone from history.** "Delete forever" removes a note from the app and the repository's current files. Older versions stay in the Git history.
 - **Files can be up to 25 MB each.** Large photos are made smaller unless you choose **Keep original size**.
