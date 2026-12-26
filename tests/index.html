@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-storage="notes-test">
+<meta charset="utf-8"><title>Notes tests</title>
+<style>body{background:#0e0d0c;color:#e8e1d6;font:14px/1.6 monospace;padding:20px}div{white-space:pre-wrap}</style>
+<div id="out"></div>
+<script type="module">
+import "./format.test.js"; import "./sync.test.js"; import "./other.test.js";
+import { run } from "./harness.js";
+const out = document.getElementById("out");
+await run(out);
+if (location.search === "?report") await fetch("report", { method: "POST", body: [...out.children].map((el) => el.textContent).join("\n") });
+</script>
+</html>
