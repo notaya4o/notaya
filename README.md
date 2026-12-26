@@ -48,7 +48,8 @@ The app's own guide has these steps too, in Arabic and English.
 
 1. Open <https://github.com/new?name=notes-data&visibility=private>.
 2. **Owner** must be your personal account, not the organization.
-3. Check that **Private** is selected, then choose **Create repository**. Leave it empty.
+3. Check that **Private** is selected. If the page offers a hash algorithm, keep **SHA-1**.
+4. Choose **Create repository** and leave it empty.
 
 ## 4. Create the access token
 
