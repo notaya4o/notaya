@@ -2,7 +2,7 @@
 // never GitHub answers, notes or the token.
 //
 // Change VERSION whenever any app file changes, or people keep the old one.
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const PREFIX = "notes-app-files-";
 const CACHE = PREFIX + VERSION;
 const FILES = [

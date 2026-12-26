@@ -6,7 +6,7 @@ import { prefs } from "./session.js";
 import { readFields, testConnection } from "./connect.js";
 
 const REPO_URL = "https://github.com/new?name=notes-data&visibility=private&description=My+notes";
-export const tokenUrl = (owner) => "https://github.com/settings/personal-access-tokens/new?name=Notes+app&description=Read+and+write+my+notes&expires_in=90&contents=write"
+export const tokenUrl = (owner) => "https://github.com/settings/personal-access-tokens/new?name=Notaya&description=Read+and+write+my+notes&expires_in=90&contents=write"
   + (owner ? `&target_name=${encodeURIComponent(owner)}` : "");
 const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isInstalled = matchMedia("(display-mode: standalone)").matches || navigator.standalone;

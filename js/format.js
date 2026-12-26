@@ -219,7 +219,7 @@ export const FORMAT_MARK = "<!-- notes-app-format: 1 -->";
 export const FORMAT_README = `${FORMAT_MARK}
 # Notes data
 
-Private notes, written by the Notes app. The app and any editor (including Claude) can change these files.
+Private notes, written by the Notaya app. The app and any editor (including Claude) can change these files.
 
 ## Files
 

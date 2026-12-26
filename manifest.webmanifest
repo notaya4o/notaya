@@ -1,6 +1,6 @@
 {
-  "name": "Notes",
-  "short_name": "Notes",
+  "name": "Notaya",
+  "short_name": "Notaya",
   "description": "Notes, checklists and files in your own private GitHub repository",
   "id": "./",
   "start_url": "./",

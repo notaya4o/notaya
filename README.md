@@ -1,4 +1,4 @@
-# Notes
+# Notaya
 
 A quiet notes app for phone and laptop. Notes, checklists, photos and files are kept in your own private GitHub repository. There is no server, no build step and nothing to pay for.
 
@@ -6,12 +6,12 @@ You need two repositories:
 
 | Repository | Visibility | What it holds | Where it goes |
 | --- | --- | --- | --- |
-| `notes-app` | Public | The app (this folder) | A free GitHub organization used only for Notes |
+| `notes-app` | Public | The app (this folder) | A free GitHub organization used only for Notaya |
 | `notes-data` | **Private** | Your notes and files | Your personal account |
 
 ## Why a separate organization
 
-The app keeps your access token in the browser, tied to the website address. Every GitHub Pages site under one name, such as `yourname.github.io`, shares the same storage, so any other page published there could read the token. An organization that hosts only Notes has an address of its own.
+The app keeps your access token in the browser, tied to the website address. Every GitHub Pages site under one name, such as `yourname.github.io`, shares the same storage, so any other page published there could read the token. An organization that hosts only Notaya has an address of its own.
 
 You can publish under your personal account instead if you have no other Pages sites there and won't add any.
 
@@ -53,7 +53,7 @@ The app's own guide has these steps too, in Arabic and English.
 
 ## 4. Create the access token
 
-1. Open <https://github.com/settings/personal-access-tokens/new?name=Notes+app&expires_in=90&contents=write>. The name, the 90-day limit and the permission are filled in.
+1. Open <https://github.com/settings/personal-access-tokens/new?name=Notaya&expires_in=90&contents=write>. The name, the 90-day limit and the permission are filled in.
 2. **Resource owner:** your personal account.
 3. **Repository access:** choose **Only select repositories** and pick `notes-data`.
 4. **Permissions:** check that **Contents** is **Read and write**. GitHub adds **Metadata: Read-only** itself. Nothing else is needed.
@@ -67,7 +67,7 @@ Paste the token only into the app. Never put it in a chat, an email, a file or a
 
 1. Open the app's address in Safari.
 2. Tap **Share**, then **Add to Home Screen**, then **Add**.
-3. Open Notes from the Home Screen and connect there.
+3. Open Notaya from the Home Screen and connect there.
 
 **Android.** Open the address in Chrome, open the menu, and tap **Add to Home screen** or **Install app**.
 
@@ -85,7 +85,7 @@ After 90 days the app shows an error and stops syncing. Your changes stay on the
 
 ## Good to know
 
-- **Anyone who can change `notes-app` could change it to read your token.** Keep the organization to yourself and turn on two-factor authentication. Don't connect to a copy of Notes run by someone you don't trust.
+- **Anyone who can change `notes-app` could change it to read your token.** Keep the organization to yourself and turn on two-factor authentication. Don't connect to a copy of Notaya run by someone you don't trust.
 - **Notes are not encrypted by the app.** They are readable to anyone who can unlock your device's browser, and to GitHub.
 - **Deleted is not gone from history.** "Delete forever" removes a note from the app and the repository's current files. Older versions stay in the Git history.
 - **Files can be up to 25 MB each.** Large photos are made smaller unless you choose **Keep original size**.
