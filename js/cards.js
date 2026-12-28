@@ -55,7 +55,7 @@ export function renderCard(note) {
   if (isEmptyNote(note)) body.push(h("p", { class: "card-more" }, t("emptyNote")));
   if (note.labels.length) body.push(h("ul", { class: "chips", role: "list" }, note.labels.map((l) => h("li", { class: "chip", dir: "auto" }, labelText(l)))));
   return h("li", { class: "card", data: { color: note.color, id: note.id } },
-    h("a", { class: "card-link", href: `#note/${encodeURIComponent(note.id)}` }, image && thumbnail(note, image),
+    h("a", { class: "card-link", draggable: "false", href: `#note/${encodeURIComponent(note.id)}` }, image && thumbnail(note, image),
       body.length > 0 && h("div", { class: "card-body", dir: noteDir(note) }, body)));
 }
 

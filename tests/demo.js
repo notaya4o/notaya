@@ -49,4 +49,9 @@ if (state === "auth") fake.token = "expired";
 if (state === "public") fake.private = false;
 if (state === "rate") fail(() => reply(403, { message: "rate limit" }, { "retry-after": "900" }));
 if (state === "file") fail((m, p) => m === "PUT" && p.includes("attachments") ? reply(422, { message: "file is too large" }) : undefined);
+// This page has a base address, so "#note/..." links would leave it.
+addEventListener("click", (e) => {
+  const hash = e.target.closest?.("a")?.getAttribute("href");
+  if (hash?.startsWith("#") && !e.defaultPrevented) { e.preventDefault(); location.hash = hash; }
+});
 await import("../js/main.js");

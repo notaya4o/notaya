@@ -10,6 +10,7 @@ import { FileLoader } from "./files.js";
 import { openEditor, closeEditor, isEditorOpen, openNoteId, receiveFiles, commitTyping } from "./editor.js";
 import { openSettings, closeSettings, isSettingsOpen } from "./settings.js";
 import { showSetup } from "./setup.js";
+import { watchCards } from "./notemenu.js";
 import { ask } from "./dialogs.js";
 import { toast } from "./toast.js";
 import { renderCard, layoutGrids, setLoader } from "./cards.js";
@@ -241,7 +242,10 @@ function setStatus(id, status, message) {
   toast(message, { label: t("undo"), run: () => { const n = store.note(id); if (n) { n.status = before; store.save(n, { touch: false }); } } });
 }
 
+watchCards(app, () => store && { store, setStatus });
+
 function closeAll() {
+  document.getElementById("note-menu").close();
   document.getElementById("viewer").close();
   if (isEditorOpen()) { const id = openNoteId(); closeEditor(); draw(); focusCard(id); }
   if (isSettingsOpen()) closeSettings();

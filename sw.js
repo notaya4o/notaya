@@ -2,13 +2,13 @@
 // never GitHub answers, notes or the token.
 //
 // Change VERSION whenever any app file changes, or people keep the old one.
-const VERSION = "1.0.1";
+const VERSION = "1.1.0";
 const PREFIX = "notes-app-files-";
 const CACHE = PREFIX + VERSION;
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "css/fonts.css",
   "js/cards.js", "js/connect.js", "js/db.js", "js/dialogs.js", "js/dom.js", "js/editor.js", "js/export.js", "js/files.js",
-  "js/format.js", "js/github.js", "js/i18n.js", "js/icons.js", "js/main.js", "js/session.js", "js/settings.js", "js/setup.js",
+  "js/format.js", "js/github.js", "js/i18n.js", "js/icons.js", "js/main.js", "js/notemenu.js", "js/session.js", "js/settings.js", "js/setup.js",
   "js/store.js", "js/sync.js", "js/toast.js", "js/viewer.js", "js/zip.js",
   "fonts/plex-arabic-arabic-400.woff2", "fonts/plex-arabic-arabic-500.woff2", "fonts/plex-arabic-arabic-600.woff2",
   "fonts/plex-arabic-latin-400.woff2", "fonts/plex-arabic-latin-500.woff2", "fonts/plex-arabic-latin-600.woff2",

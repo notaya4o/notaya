@@ -283,6 +283,55 @@ function addChecklist() {
   bodyEl.querySelector(".add-item input").focus();
 }
 
+// Follows the finger with transforms only. Moving the row in the page itself
+// would make the browser let go of the pointer and end the drag early.
+function dragRow(e, handle, onDrop) {
+  const el = handle.closest("li"), ul = el.parentElement, scroller = el.closest(".editor-scroll");
+  const rows = [...ul.children], from = rows.indexOf(el);
+  const box = rows.map((r) => ({ top: r.offsetTop, height: r.offsetHeight })), own = box[from], last = box.at(-1);
+  const startY = e.clientY, startScroll = scroller.scrollTop;
+  let y = startY, to = from, frame;
+
+  const place = () => {
+    const dy = Math.max(box[0].top - own.top, Math.min(last.top + last.height - own.top - own.height, y - startY + scroller.scrollTop - startScroll));
+    const top = own.top + dy, middle = (b) => b.top + b.height / 2;
+    to = from;
+    while (to < rows.length - 1 && top + own.height > middle(box[to + 1])) to++;
+    while (to > 0 && to <= from && top < middle(box[to - 1])) to--;
+    rows.forEach((r, i) => {
+      const shift = i === from ? dy : i > from && i <= to ? -own.height : i < from && i >= to ? own.height : 0;
+      r.style.transform = shift ? `translateY(${shift}px)` : "";
+    });
+  };
+  // Long lists scroll while the row is held near the top or bottom.
+  const scroll = () => {
+    const r = scroller.getBoundingClientRect(), edge = 56;
+    const by = y < r.top + edge ? y - r.top - edge : y > r.bottom - edge ? y - r.bottom + edge : 0;
+    if (by) { scroller.scrollTop += Math.max(-12, Math.min(12, by / 4)); place(); }
+    frame = requestAnimationFrame(scroll);
+  };
+  const onMove = (ev) => { if (ev.pointerId === e.pointerId) { y = ev.clientY; place(); } };
+  const stop = new AbortController();
+  const end = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    stop.abort();
+    cancelAnimationFrame(frame);
+    ul.classList.remove("sorting");
+    el.classList.remove("dragging");
+    for (const r of rows) r.style.transform = "";
+    // The list may have been replaced by a newer version in the meantime.
+    if (ev.type !== "pointercancel" && el.isConnected && to !== from) onDrop(to);
+  };
+  handle.setPointerCapture(e.pointerId);
+  ul.classList.add("sorting");
+  el.classList.add("dragging");
+  // On the window, so the drag also ends if the row disappears.
+  addEventListener("pointermove", onMove, { signal: stop.signal });
+  addEventListener("pointerup", end, { signal: stop.signal });
+  addEventListener("pointercancel", end, { signal: stop.signal });
+  frame = requestAnimationFrame(scroll);
+}
+
 function listBlock(block) {
   const root = h("div", { class: "checklist" });
   const draw = (focusItem, part = "textarea") => {
@@ -344,25 +393,9 @@ function listBlock(block) {
         if (move(item, to)) { draw(item, ".handle"); toast(t("moved", to + 1)); }
       },
       onpointerdown: (e) => {
-        if (e.button) return;
+        if (e.button || !e.isPrimary) return;
         e.preventDefault();
-        const el = handle.closest("li"), ul = el.parentElement;
-        handle.setPointerCapture(e.pointerId);
-        el.classList.add("dragging");
-        const onMove = (ev) => {
-          const others = [...ul.children].filter((c) => c !== el);
-          const next = others.find((c) => { const r = c.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
-          if (next !== el.nextElementSibling || (!next && el !== ul.lastElementChild)) ul.insertBefore(el, next || null);
-        };
-        const end = () => {
-          handle.removeEventListener("pointermove", onMove);
-          handle.removeEventListener("lostpointercapture", end);
-          el.classList.remove("dragging");
-          move(item, [...ul.children].indexOf(el));
-          draw();
-        };
-        handle.addEventListener("pointermove", onMove);
-        handle.addEventListener("lostpointercapture", end);
+        dragRow(e, handle, (to) => { move(item, to); draw(); });
       },
     }, icon("grip"));
     return h("li", { class: "item" + (item.done ? " done" : "") },
